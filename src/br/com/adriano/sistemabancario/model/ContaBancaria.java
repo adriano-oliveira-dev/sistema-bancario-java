@@ -2,49 +2,71 @@ package br.com.adriano.sistemabancario.model;
 
 import br.com.adriano.sistemabancario.exception.OperacaoBancariaException;
 import br.com.adriano.sistemabancario.exception.SaldoInsuficienteException;
+import br.com.adriano.sistemabancario.exception.ValorInvalidoException;
 
 public class ContaBancaria {
-    private final String numero;
-    private final String titular;
+    private int numero;
+    private String titular;
     private double saldo;
+    private boolean ativa;
+    private String[] movimentacoes;
 
-    public ContaBancaria(String numero, String titular, double saldoInicial) {
+    public ContaBancaria(int numero, String titular, double saldo, boolean ativa) {
         this.numero = numero;
         this.titular = titular;
-        this.saldo = saldoInicial;
+        this.saldo = saldo;
+        this.ativa = ativa;
     }
 
-    public void depositar(double valor) throws OperacaoBancariaException {
+    public void depositar(double valor) throws ValorInvalidoException {
         validarValor(valor);
-        saldo += valor;
+        this.saldo += valor;
+        System.out.println("Operação realizada com sucesso!");
     }
 
     public void sacar(double valor) throws OperacaoBancariaException {
         validarValor(valor);
-
-        if (valor > saldo) {
-            throw new SaldoInsuficienteException(saldo, valor);
+        if (valor > this.saldo) {
+            throw new SaldoInsuficienteException(valor, this.saldo);
         }
-
-        saldo -= valor;
+        this.saldo -= valor;
     }
 
-    public double getSaldo() {
-        return saldo;
+    public void transferir(String destino, double valor) {
+
     }
 
-    private void validarValor(double valor) throws OperacaoBancariaException {
-        if (valor <= 0) {
-            throw new OperacaoBancariaException("O valor da operação deve ser maior que zero.");
+    public void consultarSaldo() {
+        double saldoAtual = this.saldo;
+        System.out.println("Seu saldo atual é : " + saldoAtual);
+    }
+
+    public void ativar() {
+
+    }
+
+    public void desativar() {
+
+    }
+
+    private void estaAtiva(){
+
+    }
+    private void registrarMovimentacao(String descricao){
+
+    }
+    public void exibirExtrato(){
+
+    }
+    private void validarValor(double valor) throws ValorInvalidoException {
+        if(valor<=0){
+            throw new ValorInvalidoException(valor);
         }
     }
+    private void validarContaAtiva(){
 
-    @Override
-    public String toString() {
-        return "ContaBancaria{" +
-                "numero='" + numero + "'" +
-                ", titular='" + titular + "'" +
-                ", saldo=" + saldo +
-                '}';
+    }
+    public void exibirResumo(){
+
     }
 }
