@@ -1,5 +1,6 @@
 package br.com.adriano.sistemabancario.model;
 
+import br.com.adriano.sistemabancario.exception.ContaInativaException;
 import br.com.adriano.sistemabancario.exception.OperacaoBancariaException;
 import br.com.adriano.sistemabancario.exception.SaldoInsuficienteException;
 import br.com.adriano.sistemabancario.exception.ValorInvalidoException;
@@ -18,13 +19,14 @@ public class ContaBancaria {
         this.ativa = ativa;
     }
 
-    public void depositar(double valor) throws ValorInvalidoException {
+    public void depositar(double valor) throws OperacaoBancariaException {
+        validarContaAtiva();
         validarValor(valor);
         this.saldo += valor;
-        System.out.println("Operação realizada com sucesso!");
     }
 
     public void sacar(double valor) throws OperacaoBancariaException {
+        validarContaAtiva();
         validarValor(valor);
         if (valor > this.saldo) {
             throw new SaldoInsuficienteException(valor, this.saldo);
@@ -42,31 +44,39 @@ public class ContaBancaria {
     }
 
     public void ativar() {
-
+        this.ativa = true;
     }
 
     public void desativar() {
+        this.ativa = false;
+    }
+
+    public boolean estaAtiva() {
+        return this.ativa;
 
     }
 
-    private void estaAtiva(){
+    private void registrarMovimentacao(String descricao) {
 
     }
-    private void registrarMovimentacao(String descricao){
+
+    public void exibirExtrato() {
 
     }
-    public void exibirExtrato(){
 
-    }
     private void validarValor(double valor) throws ValorInvalidoException {
-        if(valor<=0){
+        if (valor <= 0) {
             throw new ValorInvalidoException(valor);
         }
     }
-    private void validarContaAtiva(){
 
+    private void validarContaAtiva() throws ContaInativaException {
+        if (!estaAtiva()) {
+            throw new ContaInativaException(this.titular, this.numero);
+        }
     }
-    public void exibirResumo(){
+
+    public void exibirResumo() {
 
     }
 }

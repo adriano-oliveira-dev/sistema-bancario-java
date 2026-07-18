@@ -5,18 +5,23 @@ import br.com.adriano.sistemabancario.model.ContaBancaria;
 
 public class Main {
     public static void main(String[] args) {
-        ContaBancaria conta1 = new ContaBancaria(1,"Adriano",1000,true);
-        ContaBancaria conta2 = new ContaBancaria(2,"Adriana",1000,true);
+        ContaBancaria conta1 = new ContaBancaria(1, "Adriano", 1000, false);
 
-    try{
-        conta1.depositar(200);
-    }catch (OperacaoBancariaException exception){
-        System.out.println(exception.getMessage());
+        try{
+            conta1.sacar(100);
+        }catch (OperacaoBancariaException exception){
+            System.out.println(exception.getMessage());
+        }
 
-    }
+        conta1.ativar();
+
+        try{
+            conta1.sacar(2000);
+        }catch (OperacaoBancariaException exception){
+            System.out.println(exception.getMessage());
+        }
 
         conta1.consultarSaldo();
+
     }
-
-
 }
