@@ -1,9 +1,6 @@
 package br.com.adriano.sistemabancario.model;
 
-import br.com.adriano.sistemabancario.exception.ContaInativaException;
-import br.com.adriano.sistemabancario.exception.OperacaoBancariaException;
-import br.com.adriano.sistemabancario.exception.SaldoInsuficienteException;
-import br.com.adriano.sistemabancario.exception.ValorInvalidoException;
+import br.com.adriano.sistemabancario.exception.*;
 
 public class ContaBancaria {
     private int numero;
@@ -34,7 +31,23 @@ public class ContaBancaria {
         this.saldo -= valor;
     }
 
-    public void transferir(String destino, double valor) {
+    public void transferir(ContaBancaria contaDestino, double valor) throws OperacaoBancariaException {
+        validarContaAtiva();
+        if (contaDestino == null){
+            throw new TransferenciaInvalidaException();
+        }
+        if (contaDestino == this){
+            throw new TransferenciaInvalidaException();
+        }
+        contaDestino.validarContaAtiva();
+        validarValor(valor);
+        if (valor > this.saldo) {
+            throw new SaldoInsuficienteException(valor, this.saldo);
+        }
+        saldo = saldo - valor;
+
+        contaDestino.saldo = contaDestino.saldo + valor;
+
 
     }
 
