@@ -8,18 +8,21 @@ public class ContaBancaria {
     private double saldo;
     private boolean ativa;
     private String[] movimentacoes;
+    private int quantidadeMovimentacoes;
 
     public ContaBancaria(int numero, String titular, double saldo, boolean ativa) {
         this.numero = numero;
         this.titular = titular;
         this.saldo = saldo;
         this.ativa = ativa;
+        this.movimentacoes = new String[10];
     }
 
     public void depositar(double valor) throws OperacaoBancariaException {
         validarContaAtiva();
         validarValor(valor);
         this.saldo += valor;
+        registrarMovimentacao("Depósito no valor de: "+valor);
     }
 
     public void sacar(double valor) throws OperacaoBancariaException {
@@ -29,6 +32,7 @@ public class ContaBancaria {
             throw new SaldoInsuficienteException(valor, this.saldo);
         }
         this.saldo -= valor;
+        registrarMovimentacao("Saque no valor de: "+valor);
     }
 
     public void transferir(ContaBancaria contaDestino, double valor) throws OperacaoBancariaException {
@@ -47,6 +51,8 @@ public class ContaBancaria {
         saldo = saldo - valor;
 
         contaDestino.saldo = contaDestino.saldo + valor;
+        registrarMovimentacao("Transferência enviada para: " + contaDestino.numero + " no valor de: " + valor);
+        contaDestino.registrarMovimentacao("Transferência Recebida de: " + this.numero + " no valor de: " + valor);
 
 
     }
@@ -70,11 +76,16 @@ public class ContaBancaria {
     }
 
     private void registrarMovimentacao(String descricao) {
-
+        garantirCapacidadeMovimentacoes();
+        movimentacoes[quantidadeMovimentacoes] = descricao;
+        quantidadeMovimentacoes++;
     }
 
-    public void exibirExtrato() {
 
+    public void exibirExtrato() {
+        for (int i = 0; i < quantidadeMovimentacoes; i++) {
+            System.out.println(movimentacoes[i]);
+        }
     }
 
     private void validarValor(double valor) throws ValorInvalidoException {
@@ -91,5 +102,16 @@ public class ContaBancaria {
 
     public void exibirResumo() {
 
+    }
+    private void garantirCapacidadeMovimentacoes(){
+
+        if(quantidadeMovimentacoes >= movimentacoes.length){
+            String[] movimentacoes2 = new String[movimentacoes.length * 2];
+            for (int i = 0; i <movimentacoes.length ; i++) {
+               movimentacoes2[i] = movimentacoes[i];
+            }
+           movimentacoes = movimentacoes2;
+
+        }
     }
 }
