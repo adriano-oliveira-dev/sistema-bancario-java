@@ -23,11 +23,11 @@ public class Main {
             System.out.println("7 - Desativar conta");
             System.out.println("0 - sair");
             System.out.println("Escolha uma opção!");
-            opcao = scn.nextInt();
+            opcao = lerOpcao(scn);
             switch (opcao) {
                 case 1:
                     System.out.println("Digite o valor!");
-                    double valorDeposito = scn.nextDouble();
+                    double valorDeposito = lerValor(scn);
                     try {
                         contaBancaria1.depositar(valorDeposito);
                         System.out.println("Depósito realizado com sucesso");
@@ -38,7 +38,7 @@ public class Main {
                     break;
                 case 2:
                     System.out.println("Digite o valor!");
-                    double valorSaque = scn.nextDouble();
+                    double valorSaque = lerValor(scn);
                     try {
                         contaBancaria1.sacar(valorSaque);
                         System.out.println("Saque realizado com sucesso");
@@ -48,7 +48,7 @@ public class Main {
                     break;
                 case 3:
                     System.out.println("Digite o valor!");
-                    double valorTransferencia = scn.nextDouble();
+                    double valorTransferencia = lerValor(scn);
                     try {
                         contaBancaria1.transferir(contaBancaria2, valorTransferencia);
                         System.out.println("Transferência realizada!");
@@ -89,5 +89,22 @@ public class Main {
         } while (opcao != 0);
 
         scn.close();
+    }
+
+    private static int lerOpcao(Scanner scanner){
+        while(!scanner.hasNextInt()){
+            System.out.println("Entrada Inválida!");
+            scanner.next();
+            System.out.println("Escolha uma opção!");
+        }
+        return scanner.nextInt();
+    }
+    private static double lerValor(Scanner scanner){
+        while(!scanner.hasNextDouble()){
+            System.out.println("Entrada Inválida!");
+            scanner.next();
+            System.out.println("Digite um valor!");
+        }
+        return scanner.nextDouble();
     }
 }
