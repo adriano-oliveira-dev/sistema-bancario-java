@@ -1,15 +1,16 @@
 package br.com.adriano.sistemabancario.application;
 
 import br.com.adriano.sistemabancario.exception.OperacaoBancariaException;
-import br.com.adriano.sistemabancario.model.ContaBancaria;
+import br.com.adriano.sistemabancario.model.ContaCorrente;
+import br.com.adriano.sistemabancario.model.ContaPoupanca;
 
 import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
         Scanner scn = new Scanner(System.in);
-        ContaBancaria contaBancaria1 = new ContaBancaria(1, "Adriano", 1000, true);
-        ContaBancaria contaBancaria2 = new ContaBancaria(2, "Adriana", 1000, true);
+        ContaPoupanca conta1 = new ContaPoupanca(4,"kyota",1500, true, 0.015);
+        ContaCorrente conta2 = new ContaCorrente(3, "Manel",1200,true, 0.01);
         int opcao;
 
         do {
@@ -21,6 +22,7 @@ public class Main {
             System.out.println("5 - Exibir extrato");
             System.out.println("6 - Ativar conta");
             System.out.println("7 - Desativar conta");
+            System.out.println("8 - Aplicar rendimento");
             System.out.println("0 - sair");
             System.out.println("Escolha uma opção!");
             opcao = lerOpcao(scn);
@@ -29,7 +31,7 @@ public class Main {
                     System.out.println("Digite o valor!");
                     double valorDeposito = lerValor(scn);
                     try {
-                        contaBancaria1.depositar(valorDeposito);
+                        conta1.depositar(valorDeposito);
                         System.out.println("Depósito realizado com sucesso");
                     } catch (OperacaoBancariaException exception) {
                         System.out.println(exception.getMessage());
@@ -40,7 +42,7 @@ public class Main {
                     System.out.println("Digite o valor!");
                     double valorSaque = lerValor(scn);
                     try {
-                        contaBancaria1.sacar(valorSaque);
+                        conta2.sacar(valorSaque);
                         System.out.println("Saque realizado com sucesso");
                     } catch (OperacaoBancariaException exception) {
                         System.out.println(exception.getMessage());
@@ -50,7 +52,7 @@ public class Main {
                     System.out.println("Digite o valor!");
                     double valorTransferencia = lerValor(scn);
                     try {
-                        contaBancaria1.transferir(contaBancaria2, valorTransferencia);
+                        conta1.transferir(conta2, valorTransferencia);
                         System.out.println("Transferência realizada!");
                     } catch (OperacaoBancariaException exception) {
                         System.out.println(exception.getMessage());
@@ -58,26 +60,34 @@ public class Main {
                     break;
                 case 4:
                     System.out.println("Conta 1: ");
-                    contaBancaria1.consultarSaldo();
+                    System.out.println("Saldo: "+conta1.consultarSaldo());
                     System.out.println("----------------");
                     System.out.println("Conta 2: ");
-                    contaBancaria2.consultarSaldo();
+                    System.out.println("Saldo: "+conta2.consultarSaldo());
 
                     break;
                 case 5:
                     System.out.println("Extrato conta 1: ");
-                    contaBancaria1.exibirExtrato();
+                    conta1.exibirExtrato();
                     System.out.println("------------------");
                     System.out.println("Extrato conta 2: ");
-                    contaBancaria2.exibirExtrato();
+                    conta2.exibirExtrato();
                     break;
                 case 6:
-                    contaBancaria1.ativar();
+                    conta1.ativar();
                     System.out.println("A conta está ativa!");
                     break;
                 case 7:
-                    contaBancaria1.desativar();
+                    conta1.desativar();
                     System.out.println("A conta está inativa!");
+                    break;
+                case 8:
+                    try {
+                        conta1.aplicarRendimento();
+                        System.out.println("O rendimento foi aplicado!");
+                    } catch (OperacaoBancariaException exception) {
+                        System.out.println(exception.getMessage());
+                    }
                     break;
                 case 0:
                     System.out.println("Sair");

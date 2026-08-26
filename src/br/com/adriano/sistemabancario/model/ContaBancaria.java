@@ -57,9 +57,9 @@ public class ContaBancaria {
 
     }
 
-    public void consultarSaldo() {
+    public double consultarSaldo() {
         double saldoAtual = this.saldo;
-        System.out.println("Seu saldo atual é : " + saldoAtual);
+        return saldoAtual;
     }
 
     public void ativar() {
