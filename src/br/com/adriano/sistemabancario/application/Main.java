@@ -9,8 +9,8 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
         Scanner scn = new Scanner(System.in);
-        ContaPoupanca conta1 = new ContaPoupanca(4,"kyota",1500, true, 0.015);
-        ContaCorrente conta2 = new ContaCorrente(3, "Manel",1200,true, 0.01);
+        ContaPoupanca contaPoupanca = new ContaPoupanca(4,"kyota",1500, true, 0.015);
+        ContaCorrente contaCorrente = new ContaCorrente(3, "Manel",1200,true, 0.01);
         int opcao;
 
         do {
@@ -31,7 +31,7 @@ public class Main {
                     System.out.println("Digite o valor!");
                     double valorDeposito = lerValor(scn);
                     try {
-                        conta1.depositar(valorDeposito);
+                        contaPoupanca.depositar(valorDeposito);
                         System.out.println("Depósito realizado com sucesso");
                     } catch (OperacaoBancariaException exception) {
                         System.out.println(exception.getMessage());
@@ -42,7 +42,7 @@ public class Main {
                     System.out.println("Digite o valor!");
                     double valorSaque = lerValor(scn);
                     try {
-                        conta2.sacar(valorSaque);
+                        contaCorrente.sacar(valorSaque);
                         System.out.println("Saque realizado com sucesso");
                     } catch (OperacaoBancariaException exception) {
                         System.out.println(exception.getMessage());
@@ -52,7 +52,7 @@ public class Main {
                     System.out.println("Digite o valor!");
                     double valorTransferencia = lerValor(scn);
                     try {
-                        conta1.transferir(conta2, valorTransferencia);
+                        contaPoupanca.transferir(contaCorrente, valorTransferencia);
                         System.out.println("Transferência realizada!");
                     } catch (OperacaoBancariaException exception) {
                         System.out.println(exception.getMessage());
@@ -60,30 +60,30 @@ public class Main {
                     break;
                 case 4:
                     System.out.println("Conta 1: ");
-                    System.out.println("Saldo: "+conta1.consultarSaldo());
+                    System.out.println("Saldo: "+contaPoupanca.consultarSaldo());
                     System.out.println("----------------");
                     System.out.println("Conta 2: ");
-                    System.out.println("Saldo: "+conta2.consultarSaldo());
+                    System.out.println("Saldo: "+contaCorrente.consultarSaldo());
 
                     break;
                 case 5:
                     System.out.println("Extrato conta 1: ");
-                    conta1.exibirExtrato();
+                    contaPoupanca.exibirExtrato();
                     System.out.println("------------------");
                     System.out.println("Extrato conta 2: ");
-                    conta2.exibirExtrato();
+                    contaCorrente.exibirExtrato();
                     break;
                 case 6:
-                    conta1.ativar();
+                    contaPoupanca.ativar();
                     System.out.println("A conta está ativa!");
                     break;
                 case 7:
-                    conta1.desativar();
+                    contaPoupanca.desativar();
                     System.out.println("A conta está inativa!");
                     break;
                 case 8:
                     try {
-                        conta1.aplicarRendimento();
+                        contaPoupanca.aplicarRendimento();
                         System.out.println("O rendimento foi aplicado!");
                     } catch (OperacaoBancariaException exception) {
                         System.out.println(exception.getMessage());

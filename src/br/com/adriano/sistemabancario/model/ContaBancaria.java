@@ -2,7 +2,7 @@ package br.com.adriano.sistemabancario.model;
 
 import br.com.adriano.sistemabancario.exception.*;
 
-public class ContaBancaria {
+public abstract class ContaBancaria {
     private int numero;
     private String titular;
     private double saldo;
@@ -100,9 +100,6 @@ public class ContaBancaria {
         }
     }
 
-    public void exibirResumo() {
-
-    }
     private void garantirCapacidadeMovimentacoes(){
 
         if(quantidadeMovimentacoes >= movimentacoes.length){
